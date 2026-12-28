@@ -1,68 +1,32 @@
-import type { Metadata } from 'next'
-import HeroSection from '@/components/HeroSection'
-import TrackCards from '@/components/TrackCards'
-import KitForm from '@/components/KitForm'
-import SectionLabel from '@/components/SectionLabel'
+import type {Metadata} from 'next'
+import Link from 'next/link'
+import {articles,disciplines} from '@/data/articles'
+import {ArticleCard} from '@/components/Editorial'
 
-export const metadata: Metadata = {
-  title: 'Cyber & Seth — GRC Career Education',
-  description:
-    'GRC career education for people breaking in from other fields and moving up from technical roles. Real frameworks, honest paths.',
-}
-
-export default function HomePage() {
-  return (
-    <>
-      <HeroSection />
-
-      {/* Two-track section */}
-      <TrackCards />
-
-      {/* Social proof strip */}
-      <section className="bg-[#0a1520] border-y border-white/8 py-8">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="font-body font-light text-dgray text-base md:text-lg italic">
-            "Built for people doing the work — not just studying for it."
-          </p>
-        </div>
-      </section>
-
-      {/* Testimonials placeholder — activate after first Challenge cohort */}
-      {/* TODO: Add real testimonials after first Challenge cohort (Week 5) */}
-      <section className="bg-navy py-24 px-6 hidden">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-12">
-            <SectionLabel>Social Proof</SectionLabel>
-            <h2 className="font-display text-5xl md:text-6xl text-white tracking-wide">
-              What people are saying.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bg-[#111f2e] border border-white/8 p-8 flex flex-col gap-4"
-              >
-                <p className="font-body font-light text-dgray text-sm leading-relaxed italic">
-                  &ldquo;&rdquo;
-                </p>
-                <div className="mt-auto">
-                  <p className="font-body font-bold text-white text-sm"></p>
-                  <p className="font-body font-light text-dgray text-xs"></p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Email capture */}
-      <KitForm
-        headline="Get the free GRC Resume Rewrite."
-        subtext="One before/after. One template. One next step. Under 5 minutes."
-        buttonText="Send It Free"
-        dark
-      />
-    </>
-  )
+export const metadata:Metadata={alternates:{canonical:'/'},openGraph:{url:'/'}}
+export default function HomePage(){
+  const [featured,...latest] = articles
+  return <>
+    <section className="home-hero">
+      <div className="hero-copy">
+        <h1>Understanding complexity.<br/><em>Governing technology.</em></h1>
+        <p>Practical perspectives on technical GRC, cybersecurity risk, IT audit and the governance of emerging technologies.</p>
+        <Link className="text-link" href="/insights">Explore the insights <span aria-hidden="true">↗</span></Link>
+      </div>
+      <div className="hero-visual" aria-hidden="true">
+        <div className="system-grid"/><div className="system-ring system-outer"/><div className="system-ring system-middle"/><div className="system-ring system-inner"/>
+        <div className="system-axis axis-x"/><div className="system-axis axis-y"/>
+        <div className="system-triangle"><i/><i/><i/></div>
+        <div className="system-node node-top">TECHNOLOGY</div><div className="system-node node-left">RISK</div><div className="system-node node-right">GOVERNANCE</div><div className="system-core"/>
+        <div className="system-caption">A systems-level perspective</div>
+      </div>
+    </section>
+    <section className="discipline-strip" aria-label="Areas of focus">
+      <div className="wrap discipline-grid">{disciplines.map(d=><Link key={d.name} href={`/insights?topic=${encodeURIComponent(d.name)}`}><h2>{d.name}</h2><p>{d.description}</p></Link>)}</div>
+    </section>
+    <section className="wrap editorial-section" aria-labelledby="latest-heading">
+      <div className="section-heading"><h2 id="latest-heading">Latest insights.</h2><Link href="/insights" className="text-link">All articles ↗</Link></div>
+      <div className="editorial-grid"><ArticleCard article={featured} featured/><div className="editorial-sidebar">{latest.map(a=><ArticleCard key={a.slug} article={a}/>)}</div></div>
+    </section>
+  </>
 }
